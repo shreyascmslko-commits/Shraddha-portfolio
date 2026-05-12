@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shraddha Chaturvedi | Magical Memories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    background:
+    radial-gradient(circle at top left,#ff5fd2 0%,transparent 25%),
+    radial-gradient(circle at bottom right,#00f0ff 0%,transparent 25%),
+    linear-gradient(135deg,#090014,#140028,#05000f);
+    color:white;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#ff4fd8,#00e5ff);
+    border-radius:20px;
+}
+
+/* PARTICLES */
+
+.particle{
+    position:fixed;
+    pointer-events:none;
+    z-index:0;
+    animation:float linear infinite;
+    opacity:0.7;
+}
+
+.p1{left:5%;font-size:30px;animation-duration:12s;}
+.p2{left:18%;font-size:25px;animation-duration:15s;}
+.p3{left:35%;font-size:28px;animation-duration:10s;}
+.p4{left:55%;font-size:24px;animation-duration:14s;}
+.p5{left:75%;font-size:30px;animation-duration:18s;}
+.p6{left:90%;font-size:27px;animation-duration:13s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:50px;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle,#ff4fd8,#00e5ff,transparent 70%);
+    filter:blur(90px);
+    animation:pulse 5s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.15);}
+}
+
+.hero-card{
+    position:relative;
+    z-index:2;
+    width:95%;
+    max-width:1250px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:40px;
+    align-items:center;
+    padding:45px;
+    border-radius:40px;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.08);
+    border:2px solid rgba(255,255,255,0.15);
+    box-shadow:
+    0 0 25px #ff4fd8,
+    0 0 40px #00e5ff;
+    animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero-image{
+    flex:1;
+    min-width:280px;
+    text-align:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:360px;
+    border-radius:35px;
+    border:5px solid white;
+    box-shadow:
+    0 0 30px #ff4fd8,
+    0 0 55px #00e5ff;
+    transition:0.6s;
+}
+
+.hero-image img:hover{
+    transform:scale(1.05) rotate(-2deg);
+}
+
+.hero-content{
+    flex:1;
+    min-width:300px;
+}
+
+.hero-content h1{
+    font-size:72px;
+    font-family:'Great Vibes',cursive;
+    line-height:1.1;
+    text-shadow:
+    0 0 10px #ff4fd8,
+    0 0 25px #00e5ff;
+}
+
+.hero-content h2{
+    color:#ffe85d;
+    margin-top:15px;
+    font-size:28px;
+    letter-spacing:2px;
+}
+
+.hero-content p{
+    margin-top:20px;
+    line-height:2;
+    font-size:18px;
+    color:#f3f3f3;
+}
+
+.highlight{
+    color:#ffe85d;
+    font-weight:700;
+}
+
+/* BUTTONS */
+
+.buttons{
+    margin-top:30px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 28px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.5s;
+    border:2px solid white;
+}
+
+.btn1{
+    background:linear-gradient(45deg,#ff4fd8,#ff84f3);
+    color:white;
+    box-shadow:0 0 20px #ff4fd8;
+}
+
+.btn2{
+    background:linear-gradient(45deg,#00d9ff,#008cff);
+    color:white;
+    box-shadow:0 0 20px #00d9ff;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+}
+
+/* SECTION */
+
+.section{
+    padding:90px 8%;
+    position:relative;
+    z-index:2;
+}
+
+.section-title{
+    text-align:center;
+    font-size:60px;
+    margin-bottom:60px;
+    font-family:'Great Vibes',cursive;
+    text-shadow:
+    0 0 15px #ff4fd8,
+    0 0 25px #00e5ff;
+}
+
+/* ABOUT */
+
+.about{
+    background:rgba(255,255,255,0.06);
+    border-radius:35px;
+    padding:45px;
+    backdrop-filter:blur(10px);
+    border:2px solid rgba(255,255,255,0.1);
+    box-shadow:
+    0 0 20px rgba(255,0,170,0.4),
+    0 0 30px rgba(0,217,255,0.3);
+}
+
+.about p{
+    line-height:2;
+    font-size:18px;
+    text-align:center;
+}
+
+/* EVENTS */
+
+.event-card{
+    margin-bottom:60px;
+    background:rgba(255,255,255,0.06);
+    padding:35px;
+    border-radius:35px;
+    border:2px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    box-shadow:
+    0 0 25px rgba(255,0,170,0.4),
+    0 0 35px rgba(0,217,255,0.3);
+    transition:0.5s;
+}
+
+.event-card:hover{
+    transform:translateY(-8px);
+}
+
+.event-card h3{
+    text-align:center;
+    font-size:38px;
+    margin-bottom:30px;
+    color:#ffe85d;
+    text-shadow:0 0 12px #ff4fd8;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:28px;
+}
+
+.photo-box{
+    overflow:hidden;
+    border-radius:28px;
+    position:relative;
+    border:3px solid rgba(255,255,255,0.2);
+    box-shadow:
+    0 0 18px #ff4fd8,
+    0 0 30px #00d9ff;
+}
+
+.photo-box a{
+    text-decoration:none;
+    color:white;
+}
+
+.photo-box img{
+    width:100%;
+    height:330px;
+    object-fit:cover;
+    transition:0.7s;
+}
+
+.photo-box:hover img{
+    transform:scale(1.1);
+}
+
+.photo-title{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:16px;
+    background:rgba(0,0,0,0.65);
+    text-align:center;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+    background:rgba(255,255,255,0.07);
+    padding:45px;
+    border-radius:35px;
+    border:2px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    box-shadow:
+    0 0 25px rgba(255,0,170,0.4),
+    0 0 35px rgba(0,217,255,0.3);
+}
+
+.contact h3{
+    font-size:40px;
+    margin-bottom:20px;
+    color:#ffe85d;
+}
+
+.contact a{
+    color:#00e5ff;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:600;
+}
+
+.contact a:hover{
+    text-decoration:underline;
+}
+
+/* FOOTER */
+
+footer{
+    padding:45px;
+    text-align:center;
+    background:rgba(0,0,0,0.4);
+    margin-top:60px;
+    border-top:2px solid rgba(255,255,255,0.1);
+}
+
+footer h2{
+    font-family:'Great Vibes',cursive;
+    font-size:48px;
+    color:#ffb5ff;
+    text-shadow:0 0 15px #ff4fd8;
+}
+
+footer p{
+    margin-top:15px;
+    line-height:1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:55px;
+}
+
+.section-title{
+    font-size:45px;
+}
+
+.event-card h3{
+    font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING ELEMENTS -->
+
+<div class="particle p1">🦋</div>
+<div class="particle p2">✨</div>
+<div class="particle p3">🦋</div>
+<div class="particle p4">💖</div>
+<div class="particle p5">✨</div>
+<div class="particle p6">🦋</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-card">
+
+<div class="hero-image">
+<a href="1.jfif" target="_blank">
+<img src="1.jfif" alt="Shraddha Chaturvedi">
+</a>
+</div>
+
+<div class="hero-content">
+
+<h1>Shraddha Chaturvedi</h1>
+
+<h2>Dream • Dance • Sing • Shine</h2>
+
+<p>
+Hello! I am <span class="highlight">Shraddha Chaturvedi</span>, a creative and joyful girl who loves
+<span class="highlight">singing, dancing, art and craft</span>.
+I enjoy making memories through celebrations, travel, family moments and school activities.
+</p>
+
+<p>
+I proudly served as a <span class="highlight">School Council Member from Classes 4 to 7</span>
+and will continue as an <span class="highlight">upcoming Peace House Council Member in Class 8</span>.
+</p>
+
+<p>
+My beautiful family includes my father <span class="highlight">Amit Chaturvedi</span>,
+my mother <span class="highlight">Priti Chaturvedi</span>
+and my brother <span class="highlight">Shreyas</span>.
+</p>
+
+<div class="buttons">
+<a href="#gallery" class="btn btn1">View Memories</a>
+<a href="#contact" class="btn btn2">Contact Me</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about">
+
+<p>
+I love capturing beautiful moments and turning them into unforgettable memories.
+From flower shows and spiritual journeys to birthday celebrations and school events,
+every memory teaches happiness, creativity and confidence.
+I believe in kindness, leadership, positivity and spreading smiles everywhere.
+✨💖🦋
+</p>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+
+<h2 class="section-title">My Magical Memories</h2>
+
+<!-- FLOWER SHOW -->
+
+<div class="event-card">
+
+<h3>🌸 Lucknow Flower & Vegetable Show</h3>
+
+<div class="gallery">
+
+<div class="photo-box">
+<a href="2.jpg" target="_blank">
+<img src="2.jpg" alt="">
+<div class="photo-title">
+Lucknow Flower & Vegetable Show Collage
+</div>
+</a>
+</div>
+
+</div>
+
+</div>
+
+<!-- AYODHYA -->
+
+<div class="event-card">
+
+<h3>🛕 Ayodhya Darshan</h3>
+
+<div class="gallery">
+
+<div class="photo-box">
+<a href="3.jpg" target="_blank">
+<img src="3.jpg" alt="">
+<div class="photo-title">
+Beautiful Ayodhya Memories
+</div>
+</a>
+</div>
+
+</div>
+
+</div>
+
+<!-- SCHOOL -->
+
+<div class="event-card">
+
+<h3>🎉 School Celebrations & Functions</h3>
+
+<div class="gallery">
+
+<div class="photo-box">
+<a href="4.jpg" target="_blank">
+<img src="4.jpg" alt="">
+<div class="photo-title">
+School Functions & Celebrations
+</div>
+</a>
+</div>
+
+</div>
+
+</div>
+
+<!-- BIRTHDAY -->
+
+<div class="event-card">
+
+<h3>🎂 Birthday Celebrations</h3>
+
+<div class="gallery">
+
+<div class="photo-box">
+<a href="5.jpg" target="_blank">
+<img src="5.jpg" alt="">
+<div class="photo-title">
+Birthday Celebration Moments
+</div>
+</a>
+</div>
+
+<div class="photo-box">
+<a href="6.jpg" target="_blank">
+<img src="6.jpg" alt="">
+<div class="photo-title">
+Happy Birthday Memories
+</div>
+</a>
+</div>
+
+<div class="photo-box">
+<a href="7.jpg" target="_blank">
+<img src="7.jpg" alt="">
+<div class="photo-title">
+Birthday Joy & Happiness
+</div>
+</a>
+</div>
+
+</div>
+
+</div>
+
+<!-- COUNCIL -->
+
+<div class="event-card">
+
+<h3>🏆 School Council Leadership</h3>
+
+<div class="gallery">
+
+<div class="photo-box">
+<a href="8.jpg" target="_blank">
+<img src="8.jpg" alt="">
+<div class="photo-title">
+School Council Memories
+</div>
+</a>
+</div>
+
+<div class="photo-box">
+<a href="9.jpg" target="_blank">
+<img src="9.jpg" alt="">
+<div class="photo-title">
+Peace House Leadership Moments
+</div>
+</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="contact">
+
+<h3>💌 Get In Touch</h3>
+
+<p style="margin-bottom:20px;font-size:18px;">
+Feel free to connect with me through email ✨
+</p>
+
+<a href="mailto:dancinglover180713@outlook.com">
+dancinglover180713@outlook.com
+</a>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Thank You For Visiting 💖</h2>
+
+<p>
+Made with dreams, butterflies, sparkles and beautiful memories ✨🦋<br>
+A magical website by Shraddha Chaturvedi
+</p>
+
+</footer>
+
+</body>
+</html>
